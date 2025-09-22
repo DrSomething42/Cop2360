@@ -1,0 +1,54 @@
+using System;
+
+namespace Module3Assignment
+{
+    class Program
+    {
+        static void Main()
+        {
+            Console.WriteLine("=== Octopus Demo ===");
+
+            var o1 = new Octopus();
+            o1.Introduce();
+
+            var o2 = new Octopus("Jack", 12);
+            o2.Introduce();
+
+            var o3 = new Octopus("Luna", 5)
+            {
+                FavoriteFood = "Crabs"
+            };
+            o3.Introduce();
+
+            Console.WriteLine($"\nAll octopuses have {Octopus.Eyes} eye(s) and {o3.Legs} legs (readonly).");
+        }
+    }
+
+    public class Octopus
+    {
+        public string Name;
+        public int Age;
+        public string FavoriteFood { get; set; }
+        public readonly int Legs = 8;
+        public const int Eyes = 1;
+
+        public Octopus()
+        {
+            Name = "Unnamed";
+            Age = 0;
+            FavoriteFood = "Unknown";
+        }
+
+        public Octopus(string name, int age)
+        {
+            Name = name;
+            Age = age;
+            FavoriteFood = "Shrimp";
+        }
+
+        public void Introduce()
+        {
+            Console.WriteLine($"Hi, I’m {Name}, age {Age}, with {Legs} legs and {Eyes} eye(s). I love eating {FavoriteFood}.");
+        }
+    }
+}
